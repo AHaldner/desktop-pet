@@ -1,0 +1,271 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Pet Settings</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    sans-serif;
+                background: #12121e;
+                color: #e8e8f0;
+                padding: 20px;
+                height: 380px;
+                overflow: hidden;
+            }
+
+            h1 {
+                font-size: 15px;
+                font-weight: 700;
+                color: #fff;
+                margin-bottom: 16px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .tabs {
+                display: flex;
+                gap: 4px;
+                margin-bottom: 14px;
+                background: #1c1c30;
+                border-radius: 8px;
+                padding: 3px;
+            }
+
+            .tab-btn {
+                flex: 1;
+                padding: 7px;
+                background: transparent;
+                border: none;
+                border-radius: 6px;
+                color: #666;
+                font-size: 13px;
+                cursor: pointer;
+                transition:
+                    background 0.15s,
+                    color 0.15s;
+            }
+
+            .tab-btn.active {
+                background: #2a2a45;
+                color: #e8e8f0;
+            }
+
+            .panel {
+                display: none;
+            }
+            .panel.active {
+                display: block;
+            }
+
+            #drop-zone {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                background: #1c1c30;
+                border: 1px dashed #2a2a45;
+                border-radius: 10px;
+                padding: 14px;
+                margin-bottom: 12px;
+                cursor: pointer;
+                transition:
+                    border-color 0.15s,
+                    background 0.15s;
+            }
+
+            #drop-zone.drag-over {
+                border-color: #5b6af0;
+                background: rgb(91 106 240 / 10%);
+            }
+
+            #preview-local {
+                width: 56px;
+                height: 56px;
+                object-fit: contain;
+                flex-shrink: 0;
+                display: none;
+                border-radius: 6px;
+            }
+
+            .drop-text {
+                flex: 1;
+            }
+
+            .drop-hint {
+                font-size: 13px;
+                color: #aaa;
+                margin-bottom: 4px;
+            }
+
+            #local-label {
+                font-size: 11px;
+                color: #555;
+                font-family: 'Courier New', monospace;
+                word-break: break-all;
+            }
+
+            #url-panel {
+                padding-bottom: 12px;
+            }
+
+            .url-input-row {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            #url-input {
+                flex: 1;
+                padding: 9px 12px;
+                background: #1c1c30;
+                border: 1px solid #2a2a45;
+                color: #e8e8f0;
+                border-radius: 8px;
+                font-size: 13px;
+                outline: none;
+                transition: border-color 0.15s;
+            }
+
+            #url-input:focus {
+                border-color: #5b6af0;
+            }
+            #url-input::placeholder {
+                color: #444;
+            }
+
+            #url-preview-wrap {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background: #1c1c30;
+                border: 1px solid #2a2a45;
+                border-radius: 10px;
+                padding: 10px 14px;
+                min-height: 64px;
+            }
+
+            #preview-url {
+                width: 56px;
+                height: 56px;
+                object-fit: contain;
+                flex-shrink: 0;
+                display: none;
+                border-radius: 6px;
+            }
+
+            #url-status {
+                font-size: 12px;
+                color: #555;
+            }
+
+            #url-error {
+                color: #e05b5b;
+                font-size: 12px;
+                margin-top: 6px;
+            }
+
+            .btn-row {
+                display: flex;
+                gap: 8px;
+            }
+
+            #choose-btn {
+                flex: 1;
+                padding: 9px;
+                background: #1c1c30;
+                color: #e8e8f0;
+                border: 1px solid #2a2a45;
+                border-radius: 8px;
+                font-size: 13px;
+                cursor: pointer;
+                transition: background 0.15s;
+            }
+
+            #choose-btn:hover {
+                background: #252540;
+            }
+
+            .apply-btn {
+                flex: 1;
+                padding: 9px;
+                background: #5b6af0;
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.15s;
+            }
+
+            .apply-btn:hover:not(:disabled) {
+                background: #4a58e0;
+            }
+            .apply-btn:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+
+            input[type='file'] {
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>🐢 Pet Settings</h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="local">Local File</button>
+            <button class="tab-btn" data-tab="url">Remote URL</button>
+        </div>
+
+        <div id="local-panel" class="panel active">
+            <div id="drop-zone">
+                <img id="preview-local" alt="preview" />
+                <div class="drop-text">
+                    <div class="drop-hint">Drop a GIF here or browse</div>
+                    <div id="local-label">No file selected</div>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button id="choose-btn">Browse GIF…</button>
+                <button id="apply-local" class="apply-btn" disabled>
+                    Apply
+                </button>
+            </div>
+        </div>
+
+        <div id="url-panel" class="panel">
+            <div class="url-input-row">
+                <input
+                    type="text"
+                    id="url-input"
+                    placeholder="https://example.com/pet.gif"
+                    spellcheck="false"
+                />
+            </div>
+            <div id="url-preview-wrap">
+                <img id="preview-url" alt="preview" />
+                <span id="url-status">Enter a GIF URL above</span>
+            </div>
+            <div id="url-error"></div>
+            <br />
+            <div class="btn-row">
+                <button id="apply-url" class="apply-btn" disabled>Apply</button>
+            </div>
+        </div>
+
+        <input type="file" id="gif-input" accept=".gif,image/gif" />
+
+        <script src="settings.js"></script>
+    </body>
+</html>
